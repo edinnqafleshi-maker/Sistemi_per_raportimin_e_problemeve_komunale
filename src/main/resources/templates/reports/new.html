@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raporto problem komunal</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 700px; padding: 0 1rem; color: #1f2937; }
+        label { display: block; font-weight: bold; margin-top: 1rem; }
+        input, textarea, select { box-sizing: border-box; width: 100%; padding: .65rem; margin-top: .35rem; }
+        textarea { min-height: 130px; }
+        button { margin-top: 1.2rem; background: #146c43; color: white; border: 0; padding: .75rem 1rem; cursor: pointer; }
+        .error { color: #b42318; }
+    </style>
+</head>
+<body>
+<a th:href="@{/raportet}">Kthehu te raportet</a>
+<h1>Raporto një problem komunal</h1>
+<form th:action="@{/raportet}" th:object="${report}" method="post">
+    <label for="title">Titulli</label>
+    <input id="title" type="text" th:field="*{title}" maxlength="120" required>
+    <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+
+    <label for="description">Përshkrimi</label>
+    <textarea id="description" th:field="*{description}" maxlength="2000" required></textarea>
+    <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+
+    <label for="category">Kategoria</label>
+    <select id="category" th:field="*{category}" required>
+        <option value="">Zgjidh kategorinë</option>
+        <option th:each="category : ${categories}" th:value="${category}"
+                th:text="${category.displayName}"></option>
+    </select>
+    <span class="error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></span>
+
+    <label for="location">Lokacioni</label>
+    <input id="location" type="text" th:field="*{location}" maxlength="255" required>
+    <span class="error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></span>
+
+    <button type="submit">Regjistro raportin</button>
+</form>
+</body>
+</html>

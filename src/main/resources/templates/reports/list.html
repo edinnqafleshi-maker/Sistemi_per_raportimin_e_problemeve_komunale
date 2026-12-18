@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raportet komunale</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #1f2937; }
+        header, .report { border-bottom: 1px solid #d1d5db; padding: 1rem 0; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        a.button { background: #146c43; color: white; padding: .7rem 1rem; border-radius: 4px; text-decoration: none; }
+        .success { background: #e8f5e9; padding: .8rem; }
+        .muted { color: #596579; }
+        h1, h2 { margin-bottom: .4rem; }
+    </style>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Raportet komunale</h1>
+        <p class="muted">Raporto dhe ndiq problemet në komunitet.</p>
+    </div>
+    <a class="button" th:href="@{/raportet/i-ri}">Raporto problem</a>
+</header>
+
+<p class="success" th:if="${successMessage}" th:text="${successMessage}" role="status"></p>
+
+<section th:if="${#lists.isEmpty(reports)}">
+    <p>Nuk ka ende raportime. Mund të regjistrosh raportimin e parë.</p>
+</section>
+<article class="report" th:each="report : ${reports}">
+    <h2 th:text="${report.title}">Titulli i raportit</h2>
+    <p th:text="${report.description}">Pershkrimi i problemit</p>
+    <p class="muted">
+        <span th:text="${report.category.displayName}">Kategoria</span>
+        · <span th:text="${report.location}">Lokacioni</span>
+        · Statusi: <span th:text="${report.status.displayName}">Pranuar</span>
+    </p>
+    <p class="muted" th:text="${#temporals.format(report.createdAt, 'dd.MM.yyyy HH:mm')}">Data</p>
+</article>
+</body>
+</html>
